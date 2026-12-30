@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { site, series } from '../../site.config.mjs';
+---
+<Page title="소개" description={`${site.name}는 직장인이 매일 하는 일을 AI와 자동화로 줄이는 방법을 정리하는 블로그입니다.`}>
+  <p>{site.name}는 개발자가 아닌 직장인을 위한 블로그입니다. 엑셀 정리, 영어 메일, 회의록, 보고서처럼 매일 하는 일을 AI와 자동화로 줄이는 방법을 다룹니다.</p>
+  <p>이 주제를 고른 이유가 있습니다. 한국은행이 2026년 11월에 낸 <a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066699&menuNo=200433&programType=newsData&relate=Y&depth=200433">보고서</a>를 보면, 업무에 생성형 AI를 쓰는 비율은 1년 사이 51.8%에서 66.5%로 늘었습니다. 하지만 같은 보고서는 핵심 업무에서의 활용은 아직 제한적이라고 말합니다. 써 보기는 했는데 내 일에는 어떻게 붙여야 할지 모르겠다는 지점, 이 블로그는 거기서 시작합니다.</p>
+  <h2>요일별 주제</h2>
+  <ul>{series.map((s) => <li><a href={`/category/${s.id}/`}>{s.dow}요일 {s.name}</a>: {s.desc}</li>)}</ul>
+  <h2>운영</h2>
+  <p>직장에 다니는 개인이 운영합니다. 특정 회사나 AI 서비스와 제휴 관계가 없으며, 글의 내용은 운영자가 다니는 회사의 입장과 무관합니다. 글을 어떻게 쓰고 확인하는지는 <a href="/editorial/">글 작성 원칙</a>에 적어 두었습니다.</p>
+</Page>

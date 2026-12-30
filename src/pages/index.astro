@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Clock from '../components/Clock.astro';
+import PostRow from '../components/PostRow.astro';
+import { published } from '../lib/posts';
+import { site, series } from '../../site.config.mjs';
+const posts = await published();
+const latest = Object.fromEntries(series.map((s) => [s.id, posts.find((p) => p.data.category === s.id)]));
+---
+<Base>
+  <section class="hero">
+    <div class="copy">
+      <h1>{site.tagline}</h1>
+      <p>{site.description}</p>
+      <a class="btn" href="#week">요일별 주제 보기</a>
+    </div>
+    <Clock />
+  </section>
+
+  <section class="week" id="week">
+    <h2>요일마다 주제가 다릅니다</h2>
+    <ol>
+      {series.map((s) => (
+        <li>
+          <span class="dow">{s.dow}</span>
+          <div>
+            <h3><a href={`/category/${s.id}/`}>{s.name}</a></h3>
+            <p>{s.desc}</p>
+          </div>
+          {latest[s.id] && <a class="new" href={`/posts/${latest[s.id].id}/`}>{latest[s.id].data.title}</a>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="list">
+    <h2>최근 글</h2>
+    <ul>{posts.slice(0, 14).map((p) => <PostRow post={p} />)}</ul>
+    {posts.length > 14 && <a class="btn" href="/posts/">전체 글 보기</a>}
+  </section>
+</Base>

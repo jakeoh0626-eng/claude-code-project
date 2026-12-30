@@ -1,0 +1,22 @@
+{
+  "name": "kaltoe-note",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node scripts/check.mjs",
+    "check:launch": "node scripts/check.mjs --launch",
+    "build": "node scripts/check.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4",
+    "yaml": "^2.9.1"
+  }
+}

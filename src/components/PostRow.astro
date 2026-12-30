@@ -1,0 +1,16 @@
+---
+import { seriesOf, dateKo, ymd } from '../lib/posts';
+const { post } = Astro.props;
+const s = seriesOf(post.data.category);
+---
+<li class="row">
+  <a href={`/posts/${post.id}/`}>
+    <span class="dow" aria-hidden="true">{s.dow}</span>
+    <span class="body">
+      <span class="cat">{s.name}</span>
+      <strong>{post.data.title}</strong>
+      <span class="desc">{post.data.description}</span>
+      <time datetime={ymd(post.data.pubDate)}>{dateKo(post.data.pubDate)}</time>
+    </span>
+  </a>
+</li>

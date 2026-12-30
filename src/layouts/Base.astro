@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { site, series } from '../../site.config.mjs';
+const { title, description = site.description, type = 'website', jsonLd, noindex = false } = Astro.props;
+const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = new URL('/og.png', site.url).href;
+const { client } = site.adsense;
+const here = Astro.url.pathname;
+const org = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description, inLanguage: 'ko',
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title || full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    {site.naverVerification && <meta name="naver-site-verification" content={site.naverVerification} />}
+    {client && <meta name="google-adsense-account" content={client} />}
+    {client && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd || org).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="top">
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M10.9 3h2.2v18h-2.2z" /></svg>{site.name}</a>
+      <nav aria-label="요일별 주제">
+        {series.map((s) => <a href={`/category/${s.id}/`} aria-current={here === `/category/${s.id}/` ? 'page' : undefined}>{s.name}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <p><strong>{site.name}</strong><br />{site.tagline}</p>
+      <nav aria-label="사이트 정보">
+        <a href="/about/">소개</a><a href="/editorial/">글 작성 원칙</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="/rss.xml">RSS</a>
+      </nav>
+    </footer>
+  </body>
+</html>

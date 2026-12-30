@@ -1,0 +1,18 @@
+---
+// 6시 정각에서 아낀 시간만큼 붉은 조각이 채워지는 시계
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+---
+<svg class="clock" viewBox="0 0 600 600" role="img" aria-label="오후 6시를 가리키는 벽시계. 5시부터 6시 사이가 빨간색으로 칠해져 있다.">
+  <circle cx="300" cy="300" r="292" class="rim" />
+  <circle cx="300" cy="300" r="268" class="face" />
+  <path d="M300 300 L300 560 A260 260 0 0 1 300 560 Z" class="slice" />
+  <path d="M300 300 L430 525.2 A260 260 0 0 1 300 560 Z" class="slice" />
+  {ticks.map((i) => (
+    <rect x={i % 5 ? 298 : 292} y={i % 5 ? 46 : 46} width={i % 5 ? 4 : 16} height={i % 5 ? 18 : 54}
+      class="tick" transform={`rotate(${i * 6} 300 300)`} />
+  ))}
+  <rect x="288" y="270" width="24" height="196" class="hand" />
+  <rect x="292" y="70" width="16" height="262" class="hand" />
+  <circle cx="300" cy="300" r="26" class="hand" />
+  <circle cx="300" cy="300" r="9" class="pin" />
+</svg>
