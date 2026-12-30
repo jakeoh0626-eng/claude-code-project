@@ -14,7 +14,7 @@ export const site = {
   },
 
   // 1) 도메인을 산 뒤 바꾸세요. 끝에 / 를 붙이지 않습니다.
-  url: 'https://example.com',
+  url: 'https://kaltoenote.com',
 
   // 2) 문의용 메일. 공개되는 주소이므로 개인·회사 메일 대신 새로 만든 주소를 권합니다.
   contactEmail: '',
