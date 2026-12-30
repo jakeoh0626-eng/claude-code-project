@@ -2,7 +2,7 @@
 import Page from '../layouts/Page.astro';
 import { site } from '../../site.config.mjs';
 ---
-<Page title="문의" description="오류 제보, 주제 제안, 그 밖의 문의를 받습니다.">
+<Page pair="/contact/" title="문의" description="오류 제보, 주제 제안, 그 밖의 문의를 받습니다.">
   <p>잘못된 내용, 다뤄 줬으면 하는 업무, 그 밖의 문의를 받습니다.</p>
   {site.contactEmail
     ? <p>메일: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>

@@ -1,83 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
-import AdSlot from '../../components/AdSlot.astro';
-import PostRow from '../../components/PostRow.astro';
-import { render } from 'astro:content';
-import { published, seriesOf, dateKo, ymd, minutes } from '../../lib/posts';
-import { site } from '../../../site.config.mjs';
-
+import Post from '../../views/Post.astro';
+import { published } from '../../lib/posts';
 export async function getStaticPaths() {
-  const posts = await published();
+  const posts = await published('ko');
   return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
 }
 const { post, posts } = Astro.props;
-const d = post.data;
-const s = seriesOf(d.category);
-const { headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2);
-
-// 본문을 세 번째 소제목 앞에서 나눠 그 사이에 광고를 넣습니다.
-const html = post.rendered?.html ?? '';
-const cuts = [...html.matchAll(/<h2[ >]/g)].map((m) => m.index);
-const cut = site.adsense.slotInArticle && cuts.length >= 4 ? cuts[2] : html.length;
-const [first, rest] = [html.slice(0, cut), html.slice(cut)];
-
-const related = [...posts.filter((p) => p.id !== post.id && p.data.category === d.category), ...posts.filter((p) => p.id !== post.id && p.data.category !== d.category)].slice(0, 3);
-const url = new URL(`/posts/${post.id}/`, site.url).href;
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
-  datePublished: ymd(d.pubDate), dateModified: ymd(d.updatedDate ?? d.pubDate), inLanguage: 'ko',
-  mainEntityOfPage: url, image: new URL('/og.png', site.url).href,
-  author: { '@type': 'Organization', name: site.name, url: new URL('/about/', site.url).href },
-  publisher: { '@type': 'Organization', name: site.name },
-};
 ---
-<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
-  <article class="post">
-    <header>
-      <span class="dow" aria-hidden="true">{s.dow}</span>
-      <div>
-        <p class="meta"><a href={`/category/${s.id}/`}>{s.name}</a> <time datetime={ymd(d.pubDate)}>{dateKo(d.pubDate)}</time> <span>{minutes(post.body)}분 읽기</span>{d.updatedDate && <span>{dateKo(d.updatedDate)} 수정</span>}</p>
-        <h1>{d.title}</h1>
-      </div>
-    </header>
-    <div class="cols">
-      <aside class="side">
-        <nav aria-label="목차"><strong>목차</strong><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
-      </aside>
-      <div class="main">
-        {d.summary.length > 0 && <div class="sum"><strong>먼저 결론</strong><ul>{d.summary.map((x) => <li>{x}</li>)}</ul></div>}
-        <div class="prose" set:html={first} />
-        {rest && <AdSlot slot={site.adsense.slotInArticle} />}
-        {rest && <div class="prose" set:html={rest} />}
-        {(d.checked || d.sources.length > 0) && (
-          <section class="src">
-            <h2>확인한 자료</h2>
-            {d.checked && <p>{d.checked}</p>}
-            {d.sources.length > 0 && <ul>{d.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul>}
-          </section>
-        )}
-        <AdSlot slot={site.adsense.slotBottom} />
-      </div>
-    </div>
-  </article>
-  <section class="list next">
-    <h2>이어서 볼 글</h2>
-    <ul>{related.map((p) => <PostRow post={p} />)}</ul>
-  </section>
-  <script>
-    for (const pre of document.querySelectorAll('.prose pre')) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'copy-btn'; b.textContent = '복사';
-      b.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(pre.querySelector('code')!.innerText.trimEnd()); b.textContent = '복사됨'; }
-        catch { b.textContent = '길게 눌러 복사하세요'; }
-        setTimeout(() => (b.textContent = '복사'), 1800);
-      });
-      const w = document.createElement('div'); w.className = 'code'; pre.replaceWith(w); w.append(pre, b);
-    }
-    for (const t of document.querySelectorAll('.prose table')) {
-      const w = document.createElement('div'); w.className = 'scroll'; t.replaceWith(w); w.append(t);
-    }
-  </script>
-</Base>
+<Post lang="ko" post={post} posts={posts} />

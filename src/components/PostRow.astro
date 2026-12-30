@@ -1,16 +1,17 @@
 ---
-import { seriesOf, dateKo, ymd } from '../lib/posts';
-const { post } = Astro.props;
-const s = seriesOf(post.data.category);
+import { dateText, ymd } from '../lib/posts';
+import { seriesOf, markOf, root } from '../lib/i18n';
+const { post, lang = 'ko' } = Astro.props;
+const s = seriesOf(lang, post.data.category);
 ---
 <li class="row">
-  <a href={`/posts/${post.id}/`}>
-    <span class="dow" aria-hidden="true">{s.dow}</span>
+  <a href={`${root(lang)}/posts/${post.id}/`}>
+    <span class="dow" lang="ko" aria-hidden="true">{markOf(s)}</span>
     <span class="body">
       <span class="cat">{s.name}</span>
       <strong>{post.data.title}</strong>
       <span class="desc">{post.data.description}</span>
-      <time datetime={ymd(post.data.pubDate)}>{dateKo(post.data.pubDate)}</time>
+      <time datetime={ymd(post.data.pubDate)}>{dateText(lang, post.data.pubDate)}</time>
     </span>
   </a>
 </li>

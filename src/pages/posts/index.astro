@@ -1,12 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostRow from '../../components/PostRow.astro';
+import List from '../../views/List.astro';
 import { published } from '../../lib/posts';
-const posts = await published();
+import { ui } from '../../lib/i18n';
+const posts = await published('ko');
 ---
-<Base title="전체 글" description="칼퇴노트에 올라온 모든 글 목록입니다.">
-  <section class="list">
-    <h1>전체 글</h1>
-    <ul>{posts.map((p) => <PostRow post={p} />)}</ul>
-  </section>
-</Base>
+<List lang="ko" title={ui.ko.all} description={ui.ko.allDesc} posts={posts} pair="/posts/" />

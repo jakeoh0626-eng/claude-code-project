@@ -5,6 +5,14 @@ export const site = {
   description:
     '엑셀 정리, 영어 메일, 회의록, 보고서처럼 매일 하는 일을 AI와 자동화로 줄이는 방법을 하루 한 편씩 정리합니다.',
 
+  // 영어판(/en/) 문구
+  en: {
+    name: 'Kaltoe Note',
+    tagline: 'Working with Korean companies, explained',
+    description:
+      'Emails, job titles, meetings and the things left unsaid. Short, practical notes for people who work with Korean clients and colleagues.',
+  },
+
   // 1) 도메인을 산 뒤 바꾸세요. 끝에 / 를 붙이지 않습니다.
   url: 'https://example.com',
 
@@ -32,4 +40,11 @@ export const series = [
   { id: 'automation', day: 5, dow: '금', name: '업무 자동화', desc: '매일 하는 일을 한 번만 설정해 두는 방법' },
   { id: 'prompt', day: 6, dow: '토', name: '프롬프트', desc: '복사해서 빈칸만 채우는 업무용 프롬프트' },
   { id: 'basics', day: 0, dow: '일', name: 'AI 기초·보안', desc: '회사에서 AI를 쓰기 전에 알아야 할 것' },
+];
+
+// 영어판 주제. 요일 대신 한글 한 글자를 표지로 씁니다.
+export const seriesEn = [
+  { id: 'email', mark: '글', gloss: 'geul, writing', name: 'Emails and messages', desc: 'Templates and phrases you can copy, with what each line does' },
+  { id: 'titles', mark: '님', gloss: 'nim, the respectful ending after a name or title', name: 'Names and titles', desc: 'Who is who, and what to call them' },
+  { id: 'meetings', mark: '말', gloss: 'mal, words', name: 'Meetings and meaning', desc: 'What was said, what was meant, and what to do next' },
 ];

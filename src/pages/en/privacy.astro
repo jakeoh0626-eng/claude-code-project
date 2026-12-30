@@ -1,0 +1,23 @@
+---
+import Page from '../../layouts/Page.astro';
+import { site } from '../../../site.config.mjs';
+---
+<Page lang="en" pair="/privacy/" title="Privacy" description="How Kaltoe Note handles personal data and cookies.">
+  <p>Effective from 30 December 2026.</p>
+  <h2>What we collect</h2>
+  <p>There are no accounts on this site and we don’t ask for your name or contact details. If you email us, we keep your address and message so that we can reply, and delete them within one year of closing the matter.</p>
+  <p>Our hosting provider, Cloudflare, may process access records such as IP address, browser type and time of visit for security and reliability. Font files are loaded from jsDelivr, which receives your IP address when they load.</p>
+  <h2>Advertising and cookies</h2>
+  <p>This site may show Google AdSense advertising.</p>
+  <ul>
+    <li>Third-party vendors, including Google, use cookies to serve ads based on a visitor’s earlier visits to this website or other websites.</li>
+    <li>Google’s advertising cookies allow Google and its partners to serve ads based on visits to this site and other sites on the internet.</li>
+    <li>You can turn off personalised advertising in <a href="https://www.google.com/settings/ads">Google’s ad settings</a>. For some other vendors, you can opt out at <a href="https://www.aboutads.info">www.aboutads.info</a>.</li>
+    <li>Google explains how it uses data in <a href="https://policies.google.com/technologies/partner-sites">its notes for partner sites</a>.</li>
+  </ul>
+  <p>You can block or delete cookies in your browser. The site works without them.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete any message we hold from you. {site.contactEmail ? <>Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</> : <>Use the <a href="/en/contact/">contact page</a>.</>}</p>
+  <h2>Changes</h2>
+  <p>If this notice changes, we will update this page and its date.</p>
+</Page>

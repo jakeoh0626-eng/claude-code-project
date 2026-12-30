@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import { site } from '../../../site.config.mjs';
+---
+<Page lang="en" pair="/contact/" title="Contact" description="Corrections, topic suggestions and other questions.">
+  <p>Corrections, topics you would like covered and other questions are all welcome.</p>
+  {site.contactEmail
+    ? <p>Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+    : <p>The contact address is being set up.</p>}
+  <p>For a correction, please include the title of the post, the part that is wrong and, if you can, a link to a source.</p>
+</Page>

@@ -1,18 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostRow from '../../components/PostRow.astro';
+import List from '../../views/List.astro';
 import { published } from '../../lib/posts';
-import { series } from '../../../site.config.mjs';
+import { ui, seriesFor } from '../../lib/i18n';
 export async function getStaticPaths() {
-  const posts = await published();
-  return series.map((s) => ({ params: { id: s.id }, props: { s, posts: posts.filter((p) => p.data.category === s.id) } }));
+  const posts = await published('ko');
+  return seriesFor('ko').map((s) => ({ params: { id: s.id }, props: { s, posts: posts.filter((p) => p.data.category === s.id) } }));
 }
 const { s, posts } = Astro.props;
+const text = ui.ko.catDesc(s);
 ---
-<Base title={s.name} description={`${s.desc}. 매주 ${s.dow}요일에 새 글이 올라옵니다.`} noindex={posts.length === 0}>
-  <section class="list">
-    <h1>{s.name}</h1>
-    <p class="lead">{s.desc}. 매주 {s.dow}요일에 새 글이 올라옵니다.</p>
-    <ul>{posts.map((p) => <PostRow post={p} />)}</ul>
-  </section>
-</Base>
+<List lang="ko" title={s.name} description={text} lead={text} posts={posts} />

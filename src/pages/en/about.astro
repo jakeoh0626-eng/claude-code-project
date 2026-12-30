@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import { openSeries } from '../../lib/posts';
+const series = await openSeries('en');
+---
+<Page lang="en" pair="/about/" title="About" description="Kaltoe Note explains how Korean companies write, address each other and make decisions, for people who work with them.">
+  <p>Kaltoe Note is for people who work with Korean clients, suppliers or colleagues and would like fewer surprises. It covers the small things that textbooks skip: how to open an email, what a job title tells you, what a careful “we will review it” is likely to mean.</p>
+  <p><span lang="ko">칼퇴</span> (<em>kaltoe</em>) is Korean office slang for leaving work exactly on time. Clear communication is one of the better ways to get there.</p>
+  <h2>What we cover</h2>
+  <ul>{series.map((s) => <li><a href={`/en/category/${s.id}/`}>{s.name}</a>: {s.desc}</li>)}</ul>
+  <h2>Who runs it</h2>
+  <p>One person with a full-time office job in Korea. The site has no ties to the companies it mentions, and nothing here speaks for the writer’s employer. How posts are written and checked is set out in <a href="/en/editorial/">How we write</a>.</p>
+  <p>The Korean edition covers different ground: using AI and automation to get through daily office work. The two are written separately, so most posts exist in one language only.</p>
+</Page>

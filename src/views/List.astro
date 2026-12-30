@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+const { lang = 'ko', title, description, lead, posts, pair } = Astro.props;
+---
+<Base lang={lang} title={title} description={description} noindex={posts.length === 0} pair={pair}>
+  <section class="list">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <ul>{posts.map((p) => <PostRow post={p} lang={lang} />)}</ul>
+  </section>
+</Base>

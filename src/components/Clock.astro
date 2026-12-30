@@ -1,8 +1,9 @@
 ---
 // 6시 정각에서 아낀 시간만큼 붉은 조각이 채워지는 시계
+const { label = "오후 6시를 가리키는 벽시계. 5시부터 6시 사이가 빨간색으로 칠해져 있다." } = Astro.props;
 const ticks = Array.from({ length: 60 }, (_, i) => i);
 ---
-<svg class="clock" viewBox="0 0 600 600" role="img" aria-label="오후 6시를 가리키는 벽시계. 5시부터 6시 사이가 빨간색으로 칠해져 있다.">
+<svg class="clock" viewBox="0 0 600 600" role="img" aria-label={label}>
   <circle cx="300" cy="300" r="292" class="rim" />
   <circle cx="300" cy="300" r="268" class="face" />
   <path d="M300 300 L300 560 A260 260 0 0 1 300 560 Z" class="slice" />

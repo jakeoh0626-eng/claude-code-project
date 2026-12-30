@@ -32,6 +32,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .top nav a { flex: none; font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 0; }
 .top nav a:hover, .top nav [aria-current] { color: var(--red); }
 
+.lang { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
+.lang:hover { background: var(--ink); color: var(--bg); }
+
 .hero { background: var(--hero); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; height: clamp(420px, 66vh, 600px); }
 .hero .copy { padding: clamp(36px, 6vw, 84px) 24px clamp(36px, 6vw, 84px) var(--gut); align-self: center; }
 .hero h1 { font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.12; letter-spacing: -.04em; }
@@ -50,6 +53,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .week .dow { font-size: 72px; }
 .week h3 { font-size: 24px; } .week h3 a { text-decoration: none; } .week h3 a:hover { color: var(--red); }
 .week p { margin: 4px 0 0; color: var(--soft); font-size: 16px; line-height: 1.55; }
+.week .gloss { font-size: 14px; }
 .week .new { font-weight: 600; line-height: 1.5; }
 .week .new:hover { color: var(--red); }
 
@@ -109,6 +113,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .post > header, .cols { grid-template-columns: minmax(0, 1fr); }
   .post > header .dow { font-size: 64px; margin-bottom: 14px; }
   .side { display: none; }
+}
+@media (max-width: 1080px) {
+  .top nav { order: 3; flex-basis: 100%; }
 }
 @media (max-width: 700px) {
   body { font-size: 16.5px; }

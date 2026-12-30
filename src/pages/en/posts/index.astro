@@ -1,0 +1,7 @@
+---
+import List from '../../../views/List.astro';
+import { published } from '../../../lib/posts';
+import { ui } from '../../../lib/i18n';
+const posts = await published('en');
+---
+<List lang="en" title={ui.en.all} description={ui.en.allDesc} posts={posts} pair="/posts/" />

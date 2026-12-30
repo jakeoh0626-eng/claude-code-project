@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import PostRow from '../components/PostRow.astro';
+import { render } from 'astro:content';
+import { dateText, ymd, minutes } from '../lib/posts';
+import { ui, root, brand, seriesOf, markOf } from '../lib/i18n';
+import { site } from '../../site.config.mjs';
+
+const { lang = 'ko', post, posts } = Astro.props;
+const t = ui[lang], r = root(lang);
+const d = post.data;
+const s = seriesOf(lang, d.category);
+const { headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+
+// 본문을 세 번째 소제목 앞에서 나눠 그 사이에 광고를 넣습니다.
+const html = post.rendered?.html ?? '';
+const cuts = [...html.matchAll(/<h2[ >]/g)].map((m) => m.index);
+const cut = site.adsense.slotInArticle && cuts.length >= 4 ? cuts[2] : html.length;
+const [first, rest] = [html.slice(0, cut), html.slice(cut)];
+
+const related = [...posts.filter((p) => p.id !== post.id && p.data.category === d.category), ...posts.filter((p) => p.id !== post.id && p.data.category !== d.category)].slice(0, 3);
+const url = new URL(`${r}/posts/${post.id}/`, site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
+  datePublished: ymd(d.pubDate), dateModified: ymd(d.updatedDate ?? d.pubDate), inLanguage: lang,
+  mainEntityOfPage: url, image: new URL(lang === 'en' ? '/og-en.png' : '/og.png', site.url).href,
+  author: { '@type': 'Organization', name: brand(lang).name, url: new URL(`${r}/about/`, site.url).href },
+  publisher: { '@type': 'Organization', name: brand(lang).name },
+};
+---
+<Base lang={lang} title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="post">
+    <header>
+      <span class="dow" lang="ko" aria-hidden="true">{markOf(s)}</span>
+      <div>
+        <p class="meta"><a href={`${r}/category/${s.id}/`}>{s.name}</a> <time datetime={ymd(d.pubDate)}>{dateText(lang, d.pubDate)}</time> <span>{t.read(minutes(lang, post.body))}</span>{d.updatedDate && <span>{t.updated(dateText(lang, d.updatedDate))}</span>}</p>
+        <h1>{d.title}</h1>
+      </div>
+    </header>
+    <div class="cols">
+      <aside class="side">
+        <nav aria-label={t.toc}><strong>{t.toc}</strong><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+      </aside>
+      <div class="main">
+        {d.summary.length > 0 && <div class="sum"><strong>{t.first}</strong><ul>{d.summary.map((x) => <li>{x}</li>)}</ul></div>}
+        <div class="prose" set:html={first} />
+        {rest && <AdSlot slot={site.adsense.slotInArticle} label={t.ad} />}
+        {rest && <div class="prose" set:html={rest} />}
+        {(d.checked || d.sources.length > 0) && (
+          <section class="src">
+            <h2>{t.checked}</h2>
+            {d.checked && <p>{d.checked}</p>}
+            {d.sources.length > 0 && <ul>{d.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul>}
+          </section>
+        )}
+        <AdSlot slot={site.adsense.slotBottom} label={t.ad} />
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && <section class="list next">
+    <h2>{t.next}</h2>
+    <ul>{related.map((p) => <PostRow post={p} lang={lang} />)}</ul>
+  </section>}
+  <script>
+    const [copy, done, hold] = document.documentElement.lang === 'en' ? ['Copy', 'Copied', 'Select and copy'] : ['복사', '복사됨', '길게 눌러 복사하세요'];
+    for (const pre of document.querySelectorAll('.prose pre')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'copy-btn'; b.textContent = copy;
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pre.querySelector('code')!.innerText.trimEnd()); b.textContent = done; }
+        catch { b.textContent = hold; }
+        setTimeout(() => (b.textContent = copy), 1800);
+      });
+      const w = document.createElement('div'); w.className = 'code'; pre.replaceWith(w); w.append(pre, b);
+    }
+    for (const t of document.querySelectorAll('.prose table')) {
+      const w = document.createElement('div'); w.className = 'scroll'; t.replaceWith(w); w.append(t);
+    }
+  </script>
+</Base>

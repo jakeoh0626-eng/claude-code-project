@@ -1,0 +1,12 @@
+---
+import List from '../../../views/List.astro';
+import { published } from '../../../lib/posts';
+import { ui, seriesFor } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  const posts = await published('en');
+  return seriesFor('en').map((s) => ({ params: { id: s.id }, props: { s, posts: posts.filter((p) => p.data.category === s.id) } }));
+}
+const { s, posts } = Astro.props;
+const text = ui.en.catDesc(s);
+---
+<List lang="en" title={s.name} description={text} lead={text} posts={posts} />
