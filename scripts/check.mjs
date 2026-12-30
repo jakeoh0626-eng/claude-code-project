@@ -31,6 +31,7 @@ for (const p of [...all.ko, ...all.en]) {
   if (en ? body.split(/\s+/).length < 400 : body.replace(/\s/g, '').length < 1000) err(`본문이 너무 짧습니다(${en ? '400단어' : '공백 제외 1,000자'} 이상)`);
   if ((body.match(/^## /gm) ?? []).length < 3) err('소제목(##)이 3개 이상 필요합니다');
   if (/^# /m.test(prose)) err('본문에는 # 제목을 쓰지 않습니다');
+  if (/\*\*[^*\n]*[^\s*가-힣A-Za-z0-9]\*\*(?=[가-힣A-Za-z0-9])/.test(prose)) err('굵은 글씨가 풀려 **가 그대로 보입니다. 따옴표나 괄호를 ** 밖으로 빼세요');
   if (/TODO|TBD|lorem|\[메모/i.test(body)) err('마무리하지 않은 표시가 남아 있습니다');
   if (/01[016789][- .]?(?!0000)\d{3,4}[- .]?\d{4}/.test(body)) err('실제 전화번호처럼 보이는 숫자가 있습니다');
   if (/\d{6}-[1-4]\d{6}/.test(body)) err('주민등록번호처럼 보이는 숫자가 있습니다');
