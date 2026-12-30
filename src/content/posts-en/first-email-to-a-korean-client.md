@@ -3,7 +3,7 @@ title: How to write a first email to a Korean client (with a template to copy)
 description: A short Korean email you can adapt, line by line, plus the detail most guides miss. Your own job title goes before your name, never after it.
 category: email
 pubDate: 2026-12-30
-draft: true
+draft: false
 tags: [Korean business email, email template, Korean etiquette]
 summary:
   - Open with the person’s name, job title and 님 (nim), then say who you are.

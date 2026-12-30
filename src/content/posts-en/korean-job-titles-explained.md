@@ -3,7 +3,7 @@ title: Korean job titles explained, from sawon to bujang
 description: What sawon, daeri, gwajang, chajang and bujang mean, how to address each one, and what to do when a company has dropped titles altogether.
 category: titles
 pubDate: 2026-12-30
-draft: true
+draft: false
 tags: [Korean job titles, sawon, gwajang, bujang, Korean business culture]
 summary:
   - The traditional ladder runs sawon, daeri, gwajang, chajang, bujang. Executives sit above it.
