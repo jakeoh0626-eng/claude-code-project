@@ -13,11 +13,11 @@ export const site = {
       'Emails, job titles, meetings and the things left unsaid. Short, practical notes for people who work with Korean clients and colleagues.',
   },
 
-  // 1) 도메인을 산 뒤 바꾸세요. 끝에 / 를 붙이지 않습니다.
-  url: 'https://kaltoenote.com',
+  // 1) 사이트 주소. 지금은 무료 주소이고, 도메인을 사면 바꿉니다. 끝에 / 를 붙이지 않습니다.
+  url: 'https://kaltoenote.pages.dev',
 
-  // 2) 문의용 메일. 공개되는 주소이므로 개인·회사 메일 대신 새로 만든 주소를 권합니다.
-  contactEmail: '',
+  // 2) 문의용 메일. 문의와 개인정보 안내 페이지에 공개됩니다.
+  contactEmail: 'jakeoh626@gmail.com',
 
   // 3) 검색엔진 소유 확인 코드(content 값만). 없으면 비워 둡니다.
   googleVerification: '',
