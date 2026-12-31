@@ -3,7 +3,7 @@ title: "Korean public holidays in 2027: when not to book a meeting"
 description: The 2027 Korean holidays that fall on working days, the three periods to plan around, and polite Korean lines for asking when your contact will be away.
 category: meetings
 pubDate: 2027-01-01
-draft: true
+draft: false
 tags: [Korean holidays, Seollal, Chuseok, scheduling]
 summary:
   - Seollal closes offices from Saturday 6 to Tuesday 9 February. Chuseok runs from Tuesday 14 to Thursday 16 September.
