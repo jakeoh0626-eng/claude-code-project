@@ -4,7 +4,7 @@
 
 ## 월 excel
 - [x] 뒤죽박죽 명단 정리 (clean-messy-list-in-excel)
-- [ ] XLOOKUP과 VLOOKUP, 값이 안 찾아질 때 확인할 순서
+- [x] XLOOKUP과 VLOOKUP, 값이 안 찾아질 때 확인할 순서 (lookup-value-not-found)
 - [ ] 월별 파일 12개를 하나로 합치기: 파워 쿼리로 한 번만 설정
 - [ ] 보고용 표에서 전월 대비 증감률을 0과 음수까지 맞게 계산하기
 - [ ] 조건부 서식으로 마감 지난 일과 재고 부족 표시하기
